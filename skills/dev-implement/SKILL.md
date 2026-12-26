@@ -8,7 +8,9 @@ license: MIT
 
 ## Pick up the work
 
-Use the user's current directions and the linked brief, conversation, issue or Spec Kit artifacts. For a new chat without a link, look under `~/.local/share/dev-plans/<project>/` for the matching issue or topic. Resolve ambiguity from the request and repository. Ask only if the choice matters.
+Start with the user's current directions and the linked brief, conversation or Spec Kit artifacts. For a selected issue, read the current issue and discussion. In a fresh session without a link, check the project's shared plan location for the issue or topic.
+
+If there is no shared plan, look under `~/.local/share/dev-plans/<project>/`. If the issue or shared brief is inaccessible, flag the gap and confirm material decisions against current sources before relying on a local copy. Ask only if the choice matters.
 
 Read the affected code on the current baseline. Keep settled decisions. Adapt to relevant changes since planning and surface material differences. For a feature without a reviewed plan, take the design step from [Dev Plan](../dev-plan/SKILL.md) here, then resume this step directly. Continue from the resulting plan without another approval round. A small fix can go straight to the change and a focused check.
 
@@ -20,7 +22,7 @@ For feature work, run the completion pass in [Review team](../dev-plan/reference
 
 ## Finish
 
-Update the working brief's task marks and add a short completion summary when useful. Use the project's normal delivery path within the user's request. For local work, report the results locally.
+Use the project's normal delivery path within the user's request. If updating the shared brief is in scope, mark completed tasks there and link the result. For local work, report the results locally and leave shared records alone.
 
 For material changes that include GitHub delivery, run [Ship PR](../ship-pr/SKILL.md) once on the final branch. Validate fixes with focused checks without restarting either review. Leave the PR open for a human to review and merge. Merging or deploying is separate work.
 

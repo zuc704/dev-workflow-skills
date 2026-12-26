@@ -1,6 +1,6 @@
 ---
 name: ship-pr
-description: Submit a tested feature branch as one GitHub pull request, request a Codex review once, and hand the feedback to pr-review for evaluation and fixes. Use for explicit PR delivery. For feedback on an existing numbered PR, start with pr-review.
+description: Submit a tested feature branch as one GitHub pull request, follow the project's review method and hand automated feedback to pr-review. Use for explicit PR delivery. For feedback on an existing numbered PR, start with pr-review.
 license: MIT
 metadata:
   author: Claude
@@ -8,7 +8,7 @@ metadata:
 
 # Ship a pull request
 
-Use this for an authorized GitHub submission from the current branch. The normal run pushes the branch, opens or reuses a ready PR, requests one review, and delegates any fixes and the summary to [PR Review](../pr-review/SKILL.md). Leave the PR open. Installing the skill alone doesn't authorize a submission.
+Use this for an authorized GitHub submission from the current branch. Push the branch, open or reuse one ready PR and follow the repository's review process. Leave the PR open. Installing the skill alone doesn't authorize a submission.
 
 ## Scope and options
 
@@ -30,14 +30,16 @@ Push the intended commits to the feature branch. Find an open PR with the same h
 
 ## Request the review
 
-Use the repository's configured reviewer. For Codex, first check for a running or finished review on this head. Reuse that review when applicable. Otherwise post `@codex review` once as a PR comment, optionally followed by a short focus. Use the resulting comment URL to identify the request. For an explicitly selected Copilot review, use the configured reviewer request instead.
+Use the requested reviewer or the repository's review convention. For human review only, follow the normal handoff and return the PR link and check status. If no reviewer is specified or configured, leave the PR open and say that no review was requested.
+
+For automated review, identify the trigger and the GitHub login that returns feedback. Reuse an applicable running or completed review on this head. If review starts automatically, observe it without a second trigger. Otherwise request it once using the selected method. Codex uses a PR comment with `@codex review`. Copilot uses a reviewer request. Record the request link or start time.
 
 ## Wait for feedback
 
-Use the [review watcher](scripts/watch_review.py) with Python 3.9+ and an authenticated `gh`, or inspect the same sources through GitHub tools. Set `since` to the trigger's GitHub creation timestamp in UTC, or the start of the existing request. Use the full PR head SHA. For Copilot add `--reviewer copilot-pull-request-reviewer`.
+Use the [review watcher](scripts/watch_review.py) with Python 3.9+ and an authenticated `gh`, or inspect the same sources through GitHub tools. Set `since` to the trigger's GitHub creation timestamp in UTC, or the start of the existing request. Use the full PR head SHA. Set `login` to the responding account, such as `chatgpt-codex-connector` for Codex or `copilot-pull-request-reviewer` for Copilot.
 
 ```sh
-python3 scripts/watch_review.py "$repo" "$pr" "$sha" "$since" --timeout 600
+python3 scripts/watch_review.py "$repo" "$pr" "$sha" "$since" --reviewer "$login" --timeout 600
 ```
 
 Run that command relative to this skill directory. The helper only reads GitHub. Exit 0 identifies a submitted review, 3 a conversation reply for inspection, 4 a changed head, 2 a timeout and 1 a read failure. A reply alone doesn't establish that a review ran.
@@ -48,4 +50,4 @@ Run that command relative to this skill directory. The helper only reads GitHub.
 
 ## Hand off once
 
-Give PR Review the repository, PR number, reviewer identity, reviewed commit, evidence links and options. That skill owns the single fix push and summary. Return the PR link, review outcome, checks and remaining gaps. Leave CI status explicit if pending. Stop before merge or deployment.
+Give [PR Review](../pr-review/SKILL.md) the repository, PR number, reviewer login, reviewed commit, evidence links and options. That skill owns the single fix push and summary. Return the PR link, review outcome, checks and remaining gaps. Leave CI status explicit if pending. Stop before merge or deployment.

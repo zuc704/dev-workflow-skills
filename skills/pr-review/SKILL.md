@@ -22,7 +22,7 @@ gh api --paginate "repos/$repo/pulls/$pr/comments"
 gh api --paginate "repos/$repo/issues/$pr/comments"
 ```
 
-Check review bodies, inline discussions and the conversation. Prefer the reviewer named in the handoff or request. Otherwise focus on Copilot feedback for bot reviews. Include other reviewers when requested. Distinguish findings from progress notices and error messages. Check the reviewed commit against the current head. If the base moved, compare the current branch with the live base before acting on older feedback.
+Check review bodies, inline discussions and the conversation. Use the reviewer named in the request or handoff, then the project's configured reviewer. For an untargeted review with no configured reviewer, consider the substantive feedback already on the PR. Distinguish findings from progress notices and error messages. Check the reviewed commit against the current head. If the base moved, compare the current branch with the live base before acting on older feedback.
 
 ## Decide by evidence
 

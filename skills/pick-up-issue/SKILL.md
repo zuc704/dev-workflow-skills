@@ -15,7 +15,7 @@ For feature issues, use this framing inside [Dev Plan](../dev-plan/SKILL.md) and
 Read the live issue and relevant discussion, verify the repository and current baseline, then inspect the affected flow and nearby established patterns. Check product claims against the code or authoritative source. Inspect the rendered experience when practical; disclose when only source evidence is available.
 
 State who is struggling, their task, the observed friction, and what successful completion should become easier. Label inferred intent and unresolved facts. Distinguish:
-- Required outcomes, business rules, data truth, compatibility, and explicit acceptance criteria.
+- Required outcomes, product rules, data meaning, compatibility, and explicit acceptance criteria.
 - Approved decisions and their source.
 - Suggested methods, reference designs, and open choices.
 

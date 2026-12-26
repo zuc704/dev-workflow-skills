@@ -41,6 +41,8 @@ Run the design pass in [Review team](references/review-team.md) on the draft. Fo
 
 ## Hand off
 
-Use the requested destination or existing working plan. Otherwise save a standalone plan in `~/.local/share/dev-plans/<project>/<issue-or-topic>.md` and link it. Use the repository name across worktrees and include the original request or source so another chat can resume. Keep the brief in the conversation for a same-turn build if that is enough. Avoid duplicate docs, issues or tracking systems.
+Use the requested location or existing brief. For team handoffs, follow the project's convention for the source issue or a tracked file. Include the request or issue link, the agreed decisions and enough context for another developer to resume. Link to the brief. Keep one working copy.
+
+Write to shared systems only within the authorized scope. For local work, return the brief with its intended destination if sharing it would require a separate action. If there is no shared convention, keep a same-turn brief in the conversation or save a standalone plan in `~/.local/share/dev-plans/<project>/<issue-or-topic>.md`. Use the repository name across worktrees.
 
 For planning alone, finish with the brief and any real decision. An approved plan by itself doesn't start coding. If implementation was requested too, continue to [Dev Implement](../dev-implement/SKILL.md) at the build step under that authorization.

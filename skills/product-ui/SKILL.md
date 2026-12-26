@@ -52,7 +52,7 @@ Make the common path obvious without narrating it.
 
 Visible text must help the user decide, act, or recover.
 
-- Use specific nouns and verbs. Prefer `Save changes` to `Submit` and `Delete invoice` to `Continue`.
+- Use specific nouns and verbs. Prefer `Save changes` to `Submit` and `Delete bookmark` to `Continue`.
 - Omit subtext when the label and context are already sufficient.
 - Add helper text only for a non-obvious constraint, consequential choice, unusual format, or irreversible effect.
 - Put format requirements near the field that needs them.
