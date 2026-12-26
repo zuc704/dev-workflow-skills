@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ship PR"
+  short_description: "Submit one pull request and review it once"
+  default_prompt: "Use $ship-pr to open a ready PR from this branch and resolve valid review feedback."

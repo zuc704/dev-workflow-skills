@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pick Up Issue"
+  short_description: "Frame a selected issue around the user outcome"
+  default_prompt: "Use $pick-up-issue to assess this issue and propose a focused approach."

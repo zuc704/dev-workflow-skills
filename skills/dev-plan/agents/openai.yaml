@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev Plan"
+  short_description: "Review one short spec, plan and task list"
+  default_prompt: "Use $dev-plan to plan this change with the review team and leave it ready for implementation."

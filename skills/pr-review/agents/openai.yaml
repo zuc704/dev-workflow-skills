@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Review"
+  short_description: "Evaluate GitHub review feedback against the code"
+  default_prompt: "Use $pr-review to evaluate the feedback on this PR and explain each finding."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product UI"
+  short_description: "Implement clear, coherent product interfaces"
+  default_prompt: "Use $product-ui to implement this interface with coherent interaction states, concise copy, and verified responsive alignment."

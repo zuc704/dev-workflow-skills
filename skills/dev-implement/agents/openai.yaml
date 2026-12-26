@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev Implement"
+  short_description: "Implement a plan and review the working result"
+  default_prompt: "Use $dev-implement to implement this plan and have the review team check the result."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Model Orchestration"
+  short_description: "Coordinate reviewers with one implementation owner"
+  default_prompt: "Use $model-orchestration to coordinate independent reviews for this feature."
